@@ -5,3 +5,21 @@ services:
       - "1883:1883"
     volumes:
       - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+    networks:
+      - [iotnet]
+  heartrate:
+    build: ./device
+    environment: 
+      - { DEVICE_ID: heartrate1, TOPIC: icu/bed1/heartrate, INTERVAL: "1", LOW: "60", HIGH: "130"}
+    depends_on:
+      - [broker]
+    networks:
+      - [iotnet]
+  tempature:
+    build: ./device
+    environment:
+      - {DEVICE_ID: temp1, TOPIC: icu/bed1/tempature, INTERVAL: "5", LOW: "36.1", HIGH: "37.8"}
+    depends_on:
+      - [broker]
+    networks:
+      - [iotnet]
