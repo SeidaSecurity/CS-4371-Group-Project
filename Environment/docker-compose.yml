@@ -7,6 +7,7 @@ services:
       - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
     networks:
       - [iotnet]
+  #Sensors that only publish to the broker server
   heartrate:
     build: ./device
     environment: 
@@ -23,3 +24,15 @@ services:
       - [broker]
     networks:
       - [iotnet]
+  oxygen:
+    build: ./device
+    environment:
+      - {DEVICE_ID: temp1, TOPIC: icu/bed1/tempature, INTERVAL: "5", LOW: "36.1", HIGH: "37.8"}
+    depends_on:
+      - [broker]
+    networks:
+      - [iotnet]
+  #Control Unit that takes in informationf form sensors, sends commands accordingly 
+  control:
+    build: ./device
+    command: command
