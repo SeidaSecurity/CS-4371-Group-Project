@@ -10,6 +10,7 @@ services:
   #Sensors that only publish to the broker server
   heartrate:
     build: ./device
+    command: ["python", "-u", "/app/sensor.py"]
     environment: 
       - { DEVICE_ID: heartrate1, TOPIC: icu/bed1/heartrate, INTERVAL: "1", LOW: "60", HIGH: "130"}
     depends_on:
@@ -18,6 +19,7 @@ services:
       - [iotnet]
   tempature:
     build: ./device
+    command: ["pyhton", "-u", "/app/sensor.py"]
     environment:
       - {DEVICE_ID: temp1, TOPIC: icu/bed1/tempature, INTERVAL: "5", LOW: "36.1", HIGH: "37.8"}
     depends_on:
@@ -26,13 +28,34 @@ services:
       - [iotnet]
   oxygen:
     build: ./device
+    command: ["python", "-u", "/app/sensor.py"]
     environment:
       - {DEVICE_ID: temp1, TOPIC: icu/bed1/tempature, INTERVAL: "5", LOW: "36.1", HIGH: "37.8"}
     depends_on:
       - [broker]
     networks:
       - [iotnet]
-  #Control Unit that takes in informationf form sensors, sends commands accordingly 
+  #Control Unit that takes in information form sensors, sends commands accordingly 
   control:
     build: ./device
-    command: command
+    command: ["python", "-u", "/app/controller.py"]
+    environment:
+      - {DEVICE_ID: bed1_control, BED: bed1, HR_HIGH: "120", SPO2_LOW: "92"}
+    depends_on:
+      - [broker]
+    networks:
+      - [iotnet]
+  pump:
+    build: ./device
+    command: ["python", "-u", "/app/pump.py"]
+    environment:
+      - {DEVICE_ID: bed1_pump, BED: bed1, STATUS_EVERY; "10"}
+    depends_on:
+      - [broker]
+    networks:
+      - [iotnet]
+networks:
+  iotnet:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: br-iot
