@@ -1,5 +1,5 @@
 FROM python:3.12-slim
-RUN pip install --no-cache-dir paho-mqtt=2.1.0
+COPY requirements.txt /app/
+RUN pip install --no-cache-dir -r /app/requirements.txt
  #All device scripts within the image; each service in the docker compose file has explicit commands for which scripts to run.
- COPY *.py /app/
- 
+COPY *.py /app/
