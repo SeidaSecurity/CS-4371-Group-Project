@@ -23,7 +23,7 @@ def on_connect(client, userdata, flags, reason_code, properties):
 
 def on_message(client, userdata, msg):
     global pumpMode, alarm_on
-    data = json.load(msg.payload)
+    data = json.loads(msg.payload)
 
     #parse revieced publish messages for data of note
     if msg.topic.endswith("/heartrate"):
@@ -31,7 +31,7 @@ def on_message(client, userdata, msg):
         if wanted != pumpMode:
             pumpMode = wanted
             rate = 5.0 if wanted == "High" else 2.0 #fictional mL/h values
-            client.publish(f"ice/{BED}/pump/set", json.dumps({"rate_ml_h": rate, "ts": time.time()}, qos=1))
+            client.publish(f"icu/{BED}/pump/set", json.dumps({"rate_ml_h": rate, "ts": time.time()}), qos=1)
             print(f"{DEVICE}: HR {data["value"]} -> pump rate {rate} mL/h", flush=True)
     elif msg.topic.endswith("/spo2"):
         low = data["value"] < SPO2_LOW
