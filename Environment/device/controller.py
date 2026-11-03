@@ -42,7 +42,7 @@ def on_message(client, userdata, msg):
     elif msg.topic.endswith("/pump/status"):
         print(f"{DEVICE} pump reports {data}", flush=True)
 
-client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=DEVICE)
+client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=DEVICE) # type: ignore
 client.on_connect = on_connect
 client.on_message = on_message
 while True:
