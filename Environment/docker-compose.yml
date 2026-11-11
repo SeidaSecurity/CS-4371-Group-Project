@@ -80,6 +80,16 @@ services:
       - broker
     networks:
       - iotnet
+  capture:
+    build: ./captures
+    network_mode: "service:broker"
+    environment:
+      OUTFILE: ${OUTFILE:-capture.pcap}
+      MQTT_PORT: "1883"
+    volumes:
+      - ./captures:/captures
+    depends_on: [broker]
+    cap_add: [NET_ADMIN, NET_RAW]
 networks:
   iotnet:
     driver: bridge
