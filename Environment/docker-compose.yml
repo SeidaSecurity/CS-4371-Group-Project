@@ -17,6 +17,9 @@ services:
       INTERVAL: "1"
       LOW: "60"
       HIGH: "130"
+      BASELINE: "105"
+      STEP: "1.5"
+      PULL: "0.03"
     depends_on:
       - broker
     networks:
@@ -30,6 +33,9 @@ services:
       INTERVAL: "5"
       LOW: "36.1"
       HIGH: "37.8"
+      BASELINE: "36.8"
+      STEP: "0.03"
+      PULL: "0.05"
     depends_on:
       - broker
     networks:
@@ -43,6 +49,9 @@ services:
       INTERVAL: "2"
       LOW: "91"
       HIGH: "100"
+      BASELINE: "95"
+      STEP: "0.4"
+      PULL: "0.05"
     depends_on:
       - broker
     networks:
