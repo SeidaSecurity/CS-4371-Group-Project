@@ -7,6 +7,9 @@ services:
       - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
     networks:
       - iotnet
+    mem_limit: 64m
+    cpus: 0.1
+
   #Sensors that only publish to the broker server
   heartrate:
     build: ./device
@@ -24,6 +27,8 @@ services:
       - broker
     networks:
       - iotnet
+    mem_limit: 64m
+    cpus: 0.25
   temperature:
     build: ./device
     command: ["python", "-u", "/app/sensor.py"]
