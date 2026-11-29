@@ -1,3 +1,5 @@
+
+
 Replication of Table 9
 This project reproduces Table 9 from A Framework for Malicious Traffic Detection in IoT Healthcare Environment. The program preprocesses the authors’ datasets, trains the six classifiers used in the paper, and reports Accuracy, Precision, Recall, and F1-score. 
 
@@ -30,17 +32,20 @@ python3 table9-papersDatasets.py
 The program loads and combines the datasets, replaces missing values with 0, uses the paper’s ten selected features, creates a 70/30 training and testing split, trains all six classifiers, and prints their performance metrics.
 
 Recording
-link here
+(https://1drv.ms/v/c/7d311e1bcfee8378/IQCyzO95NzMCQ4EkXZFfDaMYAZCMfPK857bBYBIbqEd3nWI?e=ekFM3W)
 
 Results
 Table 9 from the Paper
-images/table9-paper.png
+<img width="1463" height="466" alt="Table 9 from there paper" src="https://github.com/user-attachments/assets/e600df76-4911-463d-9191-a74a24d805eb" />
+
 
 Our Reproduced Results
-images/reproduced-results.png
+<img width="730" height="305" alt="Table 9 recreation from paper" src="https://github.com/user-attachments/assets/3892faeb-a854-4dc5-9237-f55a73c3effb" />
+
 
 Results from the Authors’ Repository
-images/authors-repository-results.png
+<img width="537" height="153" alt="Table 9 from there repository" src="https://github.com/user-attachments/assets/2b1f31ca-d886-420b-9f76-315aa88e92d0" />
+
 
 
 Known Difference
