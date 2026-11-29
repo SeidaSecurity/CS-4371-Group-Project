@@ -39,8 +39,12 @@ Table 9 from the Paper
 <img width="1463" height="466" alt="Table 9 from there paper" src="https://github.com/user-attachments/assets/e600df76-4911-463d-9191-a74a24d805eb" />
 
 
+
+
 Our Reproduced Results
 <img width="730" height="305" alt="Table 9 recreation from paper" src="https://github.com/user-attachments/assets/3892faeb-a854-4dc5-9237-f55a73c3effb" />
+
+
 
 
 Results from the Authors’ Repository
