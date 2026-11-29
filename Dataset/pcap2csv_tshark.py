@@ -3,7 +3,7 @@ import subprocess
 
 TSHARK = r"C:\Program Files\Wireshark\tshark.exe"
 ATTACKER_IP = "172.18.0.1"
-INPUTS = ["normal.pcap", "Attack.pcap"]
+INPUTS = ["normal.pcap", "normalCature.pcap", "Attack.pcap"]
 
 # Output files, split by label like the paper's ICUDatasetProcessed (normal vs Attack)
 OUTPUTS = {0: "Dataset/normal.csv", 1: "Dataset/attack.csv"}
