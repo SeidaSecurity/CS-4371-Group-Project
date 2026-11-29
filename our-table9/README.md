@@ -39,11 +39,11 @@ Prints Accuracy, Precision, Recall, and F1-score
 The six classifiers are Naive Bayes, K-Nearest Neighbors, Random Forest, AdaBoost, Logistic Regression, and Decision Tree.
 
 Recording
-(https://1drv.ms/v/c/7d311e1bcfee8378/IQDQXzNgURuUR76BwQVQyiatAVim366IIKS9g2Ye42_FAVU?e=p7o1hb)
+(https://1drv.ms/v/c/7d311e1bcfee8378/IQDQXzNgURuUR76BwQVQyiatAVim366IIKS9g2Ye42_FAVU?e=WcQfqn)
 
 Results
 Selected Features and Performance Results
-images/our-dataset-results.png
+<img width="891" height="185" alt="table9-ourDatasets" src="https://github.com/user-attachments/assets/b93e7fb3-c0e1-4640-a104-75d30426b8a2" />
 
 
 Known Limitations
