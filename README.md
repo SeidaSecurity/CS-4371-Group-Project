@@ -63,7 +63,7 @@ mosquitto.conf
 
 ### Simulated IoT Healthcare Devices
 
-Publishes simulated patient heart rate readings to the MQTT broker.
+Publishes simulated patient vitals to the MQTT broker.
 
 - Check Environment README for more details
 
