@@ -13,7 +13,7 @@ The final dataset has 52,572 normal and 37,084 attack packets (58.6% / 41.4%), c
 1. IoT healthcare environment simulation ran approximately for 2 hours and 7 minutes  
 2. MQTT flood attack generation ran approximately for 52 seconds 
 3. Both malicious network traffic and regular network traffic were captured into pcap files which were then made into a dataset
-4. Table 9 from the paper was then reproduce using the same dataset from the paper then using our newly generated dataset
+4. Table 9 from the paper was then reproduced using the same dataset from the paper then using our newly generated dataset
 
 ## Clone the Repository
 
@@ -122,9 +122,25 @@ rows written (0=normal, 1=attack): {0: 52572, 1: 37084}
 
 ### Replication of Table 9
 
-Recreates Table 9 using the authors' datasets.
+Create and activate a virtual environment:
 
-- Check papers-table9 README for more details
+```bash
+pip install python3
+python3 -m venv venv
+source venv/bin/activate
+```
+
+Extract the dataset ZIP file and place them in the same directory as the project:
+
+- Attack.csv
+- environmentMonitoring.csv
+- patientMonitoring.csv
+
+With the virtual environment activated, run:
+
+```bash
+python3 table9-papersDatasets.py
+```
 
 ### Table 9 Using the Newly Generated Dataset
 
