@@ -13,7 +13,7 @@ The final dataset has 52,572 normal and 37,084 attack packets (58.6% / 41.4%), c
 1. IoT healthcare environment simulation ran approximately for 2 hours and 7 minutes  
 2. MQTT flood attack generation ran approximately for 52 seconds 
 3. Both malicious network traffic and regular network traffic were captured into pcap files which were then converted to a dataset
-4. Table 9 from the paper was then reproduced using the same dataset from the paper, then using our newly generated dataset
+4. Table 9 from the repository was then reproduced using the same datasets from the repository, then using our newly generated dataset
 
 ## Clone the Repository
 
@@ -38,12 +38,6 @@ Install the Python dependencies:
 
 ```bash
 pip install -r requirements.txt
-```
-
-Additional scripts require:
-
-```bash
-pip install pandas numpy scikit-learn
 ```
 
 ### Deploy the IoT Environment
@@ -120,21 +114,42 @@ rows written (0=normal, 1=attack): {0: 52572, 1: 37084}
   Dataset/attack.csv: 37084 rows
 ```
 
-### Replication of Table 9
+### Python Setup
 
-Create and activate a virtual environment:
+From the repository root, create a virtual environment:
 
 ```bash
-pip install python3
 python3 -m venv venv
+```
+
+Activate the virtual environment:
+
+```bash
 source venv/bin/activate
 ```
 
-Extract the ICUDatasetProcessed ZIP file and place them in the same directory as table9-papersDatasets.py:
+Install the required packages:
 
-- Attack.csv
-- environmentMonitoring.csv
-- patientMonitoring.csv
+```bash
+pip install pandas numpy scikit-learn
+```
+
+### Replication of Table 9
+
+Extract `ICUDatasetProcessed.zip` into the `papers-table9` directory.
+
+The directory should contain:
+
+- `table9-papersDatasets.py`
+- `Attack.csv`
+- `environmentMonitoring.csv`
+- `patientMonitoring.csv`
+
+Enter the directory:
+
+```bash
+cd papers-table9
+```
 
 With the virtual environment activated, run:
 
@@ -142,17 +157,44 @@ With the virtual environment activated, run:
 python3 table9-papersDatasets.py
 ```
 
+Return to the repository root:
+
+```bash
+cd ..
+```
+
 ### Table 9 Using the Newly Generated Dataset
 
-Extract the dataset ZIP file and place them in the same directory as table9_newDataset.py:
+Extract `datasets.zip` into the `our-table9` directory.
 
-- attack.csv
-- normal.csv
+The directory should contain:
+
+- `table9_newDataset.py`
+- `attack.csv`
+- `normal.csv`
+
+Enter the directory:
+
+```bash
+cd our-table9
+```
 
 With the virtual environment activated, run:
 
 ```bash
 python3 table9_newDataset.py
+```
+
+Return to the repository root:
+
+```bash
+cd ..
+```
+
+When finished, deactivate the virtual environment:
+
+```bash
+deactivate
 ```
 
 ## Results
@@ -185,7 +227,7 @@ Our primary paper, Hussain et al. (2021), builds on two lines of prior work. Mei
 
 Later work from the same group, Husnain et al. (2022), moved from detecting attacks to preventing them, adding an MQTT parsing engine to an intrusion detection system to catch protocol-level vulnerabilities. Koirala, Bista and Ferreira (2023) also generated attack data against healthcare IoT devices and trained machine learning models on it, and checked their dataset against the public BoT-IoT dataset.
 
-We did not extend the paper's CoAP traffic or its range of attacks. Our derivative work instead tests whether the framework holds up with traffic from an independently built environment: our own Docker and MQTT ICU simulation in place of IoT-Flock, with an MQTT publish flood as the attack. We kept the authors' feature extraction (`pcap2Csv.py`) and evaluation pipeline unchanged so that our results can be compared directly with Table 9.
+We did not extend the paper's CoAP traffic or its range of attacks. Our derivative work instead tests whether the framework holds up with traffic from an independently built environment: our own Docker and MQTT ICU simulation in place of IoT-Flock, with an MQTT publish flood as the attack. We followed the authors’ general feature-extraction and evaluation workflow so that our results could be compared with Table 9. However, the feature-selection implementation was adapted for our generated dataset and computing environment.
 
 ## Works Cited
 
