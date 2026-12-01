@@ -2,23 +2,18 @@
 
 This repository contains our CS 4371 Computer Systems Security project. The project simulates an IoT healthcare environment using MQTT, generates both normal and malicious network traffic, converts captured traffic into datasets, and evaluates machine learning models for malicious traffic detection using the framework presented in *A Framework for Malicious Traffic Detection in IoT Healthcare Environment*.
 
-## Brief Abstract
+## Abstract
 
 This work reproduces and extends Hussain et al. (2021), which used the IoT-Flock traffic generator to build an MQTT and CoAP dataset from a simulated ICU, then evaluated six machine learning classifiers for malicious traffic detection. Instead of IoT-Flock, we built our own ICU bed simulation with Docker and MQTT: heart rate, SpO2 and temperature sensors, a control unit that reacts to the readings, and an infusion pump. We attacked the broker with an MQTT publish flood. We captured normal and attack traffic and converted it to CSV with the same 50 tshark features and the same column format as the authors' published dataset. Each packet was labeled by whether it involved the attacker's IP.
 
 The final dataset has 52,572 normal and 37,084 attack packets (58.6% / 41.4%), close to the paper's split of about 58% normal and 42% attack. We first reproduced the paper's Table 9 on the authors' own datasets. We then applied the same pipeline to our traffic: Logistic Regression feature selection and the six classifiers (Naive Bayes, KNN, Random Forest, AdaBoost, Logistic Regression and Decision Tree), scored by Accuracy, Precision, Recall and F1-score. One known difference remains: our KNN result on the authors' datasets did not match the result reported in their repository.
 
-## Project Overview
+## Pipeline
 
-The project consists of four major components:
-
-1. IoT healthcare environment simulation
-2. MQTT flood attack generation
-3. Network traffic capture and dataset creation
-4. Machine learning evaluation and reproduction of Table 9 from the paper
-
-The simulated environment uses MQTT-connected healthcare devices that publish and consume patient monitoring data through an MQTT broker. 
-Normal and attack traffic are captured and converted into datasets that can be analyzed using machine learning techniques.
+1. IoT healthcare environment simulation ran approximately for 2 hours and 7 minutes  
+2. MQTT flood attack generation ran approximately for 52 seconds 
+3. Both malicious network traffic and regular network traffic were captured into pcap files which were then made into a dataset
+4. Table 9 from the paper was then reproduce using the same dataset from the paper then using our newly generated dataset
 
 ## Clone the Repository
 
@@ -30,6 +25,8 @@ cd CS-4371-Group-Project
 ## Build and Deploy
 
 ### Requirements
+
+Install Docker Desktop (Windows/macOS) or Docker Engine with the Compose plugin (Linux). Nothing else is needed; Python and `paho-mqtt` are installed inside the image.
 
 Python package requirements:
 
@@ -53,84 +50,103 @@ pip install pandas numpy scikit-learn
 
 Build and start all services:
 
-- Check Environment README for more details
-
-## Project Components
-
-### MQTT Broker
-
-The project uses Eclipse Mosquitto running on port 1883 as the MQTT broker.
-
-Configuration:
-
-```text
-mosquitto.conf
+```
+docker compose up --build
 ```
 
-### Simulated IoT Healthcare Devices
+Stop everything with `Ctrl+C`, then:
 
-Publishes simulated patient vitals to the MQTT broker.
+```
+docker compose down
+```
+capture traffic:
 
-- Check Environment README for more details
+The `capture` service starts with the rest of the stack. It shares the broker's network namespace, so it sees every packet to and from port 1883, and writes it to `captures/<OUTFILE>`. The default file name is `capture.pcap`.
+
+Set `OUTFILE` to name the capture. Capture normal and attack traffic in separate files so labeling is simple.
+
+Linux/macOS:
+
+```
+OUTFILE=normal.pcap docker compose up --build
+```
+
+Windows PowerShell:
+
+```
+$env:OUTFILE="normal.pcap"; docker compose up --build
+```
+
+The PCAP is finished when the stack stops. Existing files with the same name are overwritten.
+
+To capture an attack, start the stack with a new `OUTFILE` (for example `attack.pcap`), then run the flood from `Attack/` against `localhost:1883` (or the host's IP). Traffic from the host reaches the broker through the bridge gateway, `172.18.0.1`, which is the address `Dataset/` uses to label attack packets. If Docker gives the network a different subnet, check it with `docker network inspect environment_iotnet` and update the label rule in `Dataset/pcap2csv_tshark.py`.
+
+On a Linux host you can also capture from outside the containers, since the bridge is named `br-iot`:
+
+```
+sudo tcpdump -i br-iot -w attack.pcap port 1883
+```
 
 ### MQTT Flood Attack Generator
 
-The attack script simulates a DDoS-style MQTT publishing flood against the project broker to generate malicious traffic for the dataset.
+Run the attack:
 
-- Check Attack README for more details
+```bash
+python3 flood.py \
+  --broker <LAB_BROKER_IP> \
+  --duration 30 \
+  --flooders 5 \
+  --broker-owner
+```
 
-### Traffic Capture and Dataset Generation
-
-#### pcap_to_csv.py
-
-Processes PCAP files using Scapy and extracts:
-
-- Check Dataset README for more details
+### Dataset Generation
 
 #### pcap2csv_tshark.py
 
-Processes PCAP files using Tshark and produces datasets compatible with the format used by the paper.
+From the repository root, run:
 
-- Check Dataset README for more details
+```
+python Dataset/pcap2csv_tshark.py
+```
 
-#### check_csv.py
+Expected output:
 
-Validates generated datasets and verifies:
+```
+finished normal.pcap
+finished normalCature.pcap
+finished Attack.pcap
+rows written (0=normal, 1=attack): {0: 52572, 1: 37084}
+  Dataset/normal.csv: 52572 rows
+  Dataset/attack.csv: 37084 rows
+```
 
-- Check Dataset README for more details
-
-### Machine Learning Evaluation
-
-The repository includes two evaluation programs.
-
-#### Replication of Table 9
+### Replication of Table 9
 
 Recreates Table 9 using the authors' datasets.
 
 - Check papers-table9 README for more details
 
-#### Evaluation Using Our Dataset
+### Table 9 Using the Newly Generated Dataset
 
-Applies the framework from the paper to traffic generated in our simulated IoT healthcare environment.
+With the virtual environment activated, run:
 
-- Check our-table9 README for more details
+```bash
+python3 table9_newDataset.py
+```
 
-## Working Functionality
+## Results
 
-The final version of the project successfully:
+### Results Reported in the Original Paper
 
-- Deploys an MQTT-based IoT healthcare environment using Docker
-- Publishes simulated patient monitoring data
-- Implements controller-based decision making
-- Simulates infusion pump management
-- Captures MQTT network traffic
-- Generates malicious MQTT flood traffic
-- Converts PCAP files into machine-learning datasets
-- Labels traffic for analysis
-- Reproduces the machine learning framework described in the research paper
-- Evaluates six machine learning classifiers
-- Produces Accuracy, Precision, Recall, and F1-score metrics
-- Recreates and compares Table 9 results
+<img width="1463" height="466" alt="Table 9 from the paper" src="https://github.com/user-attachments/assets/e600df76-4911-463d-9191-a74a24d805eb" />
+
+### Reproduced Results Using the Authors' Dataset
+
+<img width="730" height="305" alt="Table 9 recreation from paper" src="https://github.com/user-attachments/assets/3892faeb-a854-4dc5-9237-f55a73c3effb" />
+
+### Results Using Our Generated Dataset
+
+<img width="891" height="185" alt="table9-ourDatasets" src="https://github.com/user-attachments/assets/b93e7fb3-c0e1-4640-a104-75d30426b8a2" />
 
 ## Known Limitations
 
@@ -142,7 +158,7 @@ The final version of the project successfully:
 - Our reproduced KNN result differs from the result reported in the authors' repository.
 - Results may differ from the original paper because the datasets and generated traffic are different.
 
-## Prior and Derivative Work
+## Research Background
 
 Our primary paper, Hussain et al. (2021), builds on two lines of prior work. Meidan et al. (2018) showed with N-BaIoT that malicious IoT traffic can be detected from network behavior using machine learning, which helped establish network-based IoT intrusion detection. Ghazanfar et al. (2020), from the same lab as Hussain et al., introduced IoT-Flock, an open-source generator of normal and malicious MQTT and CoAP traffic. Hussain et al. used IoT-Flock to create their ICU dataset. Hindy et al. (2020) took a similar approach for MQTT with the MQTT-IoT-IDS2020 dataset, extracting packet- and flow-level features from simulated MQTT traffic.
 
