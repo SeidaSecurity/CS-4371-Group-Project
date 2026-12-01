@@ -1,6 +1,6 @@
 # CS-4371 Group Project
 
-This repository contains our CS 4371 Computer Systems Security project. The project simulates an IoT healthcare environment using MQTT, generates both normal and malicious network traffic, converts captured traffic into datasets, and evaluates machine learning models for malicious traffic detection using the framework presented in *A Framework for Malicious Traffic Detection in IoT Healthcare Environment*.
+This repository contains our CS 4371 Computer Systems Security project. The project simulates an IoT healthcare environment using MQTT, generates both normal and malicious network traffic, converts captured traffic into datasets, and evaluates six machine learning models for malicious traffic detection using the framework presented in *A Framework for Malicious Traffic Detection in IoT Healthcare Environment*.
 
 ## Abstract
 
@@ -12,8 +12,8 @@ The final dataset has 52,572 normal and 37,084 attack packets (58.6% / 41.4%), c
 
 1. IoT healthcare environment simulation ran approximately for 2 hours and 7 minutes  
 2. MQTT flood attack generation ran approximately for 52 seconds 
-3. Both malicious network traffic and regular network traffic were captured into pcap files which were then made into a dataset
-4. Table 9 from the paper was then reproduced using the same dataset from the paper then using our newly generated dataset
+3. Both malicious network traffic and regular network traffic were captured into pcap files which were then converted to a dataset
+4. Table 9 from the paper was then reproduced using the same dataset from the paper, then using our newly generated dataset
 
 ## Clone the Repository
 
@@ -130,7 +130,7 @@ python3 -m venv venv
 source venv/bin/activate
 ```
 
-Extract the dataset ZIP file and place them in the same directory as the project:
+Extract the ICUDatasetProcessed ZIP file and place them in the same directory as table9-papersDatasets.py:
 
 - Attack.csv
 - environmentMonitoring.csv
@@ -143,6 +143,11 @@ python3 table9-papersDatasets.py
 ```
 
 ### Table 9 Using the Newly Generated Dataset
+
+Extract the dataset ZIP file and place them in the same directory as table9_newDataset.py:
+
+- attack.csv
+- normal.csv
 
 With the virtual environment activated, run:
 
