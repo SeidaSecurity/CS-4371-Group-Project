@@ -49,7 +49,7 @@ python3 table9_newDataset.py
 
 ## The Program
 
-The program: Labels packets involving 172.18.0.1 as attack traffic. Removes identifier, port, topic, client, message, and payload fields. Replaces missing values with 0. Encodes text fields. Splits the data into 70% training and 30% testing. Selects up to ten features using Logistic Regression. Trains the six classifiers used in the paper. Prints Accuracy, Precision, Recall, and F1-score.
+The program: Labels packets involving 172.18.0.1 as attack traffic. Removes identifier, port, topic, client, message, and payload fields. Replaces missing values with 0. Encodes text fields. Splits the data into 70% training and 30% testing. Selects up to ten features using Logistic Regression; the features choosen ['frame.len', 'tcp.time_delta', 'tcp.len', 'tcp.ack', 'tcp.flags.syn', 'tcp.pdu.size', 'tcp.window_size_value', 'mqtt.len', 'mqtt.msgtype', 'mqtt.topic_len']. Trains the six classifiers used in the paper. Prints Accuracy, Precision, Recall, and F1-score.
 
 The six classifiers are Naive Bayes, K-Nearest Neighbors, Random Forest, AdaBoost, Logistic Regression, and Decision Tree.
 
