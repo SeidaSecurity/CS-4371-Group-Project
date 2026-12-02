@@ -25,16 +25,21 @@ Install the required packages:
 pip install pandas numpy scikit-learn
 ```
 
-## Datasets
+### Extract Generated Dataset
 
-Place the following files in the same directory as the Python program:
+Extract `datasets.zip` into the `our-table9` directory.
 
-normal.csv
-attack.csv
+The directory should contain:
 
-The CSV files must contain the network, TCP, and MQTT fields extracted from the PCAP captures. The raw datasets contain fields such as ip.src, ip.dst, TCP timing and flag fields, and MQTT fields.
+- `table9_newDataset.py`
+- `attack.csv`
+- `normal.csv`
 
-## Run
+Enter the directory:
+
+```bash
+cd our-table9
+```
 
 With the virtual environment activated, run:
 
@@ -63,7 +68,7 @@ Selected Features and Performance Results
 Attack labels are assigned using the attacker IP address 172.18.0.1.
 The results represent the traffic and attack type generated for this project.
 The program selects no more than ten features, but SelectFromModel may select fewer if fewer features meet its threshold.
-Results may differ from the paper because the datasets and generated traffic are different.
+Results differ from the paper because the datasets and generated traffic are different.
 
 ## Reference
 
