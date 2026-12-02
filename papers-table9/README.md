@@ -25,15 +25,20 @@ Install the required packages:
 pip install pandas numpy scikit-learn
 ```
 
-## Datasets
+Extract `ICUDatasetProcessed.zip` into the `papers-table9` directory.
 
-Extract the dataset ZIP file and place them in the same directory as the project:
+The directory should contain:
 
-- Attack.csv
-- environmentMonitoring.csv
-- patientMonitoring.csv
+- `table9-papersDatasets.py`
+- `Attack.csv`
+- `environmentMonitoring.csv`
+- `patientMonitoring.csv`
 
-## Run
+Enter the directory:
+
+```bash
+cd papers-table9
+```
 
 With the virtual environment activated, run:
 
